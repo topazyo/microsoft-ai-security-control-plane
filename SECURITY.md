@@ -108,7 +108,34 @@ does not vouch for them.
   it holds `Bash`, and `.claude/settings.json` sets no `permissions` that
   would stop a shell command from reaching the network.
 - **`.claude/rules/`** holds two instruction files the agent loads as context.
+- **`.claude/skills/verify/`** holds one skill. Its script runs this repository's
+  own tests and validators, and `actionlint` if it is installed. It makes no
+  network call and changes no tracked file.
 - The repository ships **no** `.mcp.json` and no MCP server configuration.
 
 A change to any of these files changes what an agent does on a maintainer's
 machine. Review it with the same care as a change to `.github/workflows/`.
+
+## Threat model in short
+
+What matters here is that no status is guessed and no confidential material is
+published. The parties that are not trusted:
+
+- **Text from watched pages.** It is stored and shown to an adjudicating agent,
+  so treat it as data and never as instructions. Only URLs in the registry
+  are requested, and `scripts/validate_bot_pr.py` limits which hosts can be cited.
+- **Automated pull requests.** The workflow that opens one then runs the same
+  script with `--bot`. The run fails if the pull request changes other paths or
+  moves a row out of "Requires further validation". A person reviews and merges.
+- **Pull requests from forks.** They run with `pull_request`, never
+  `pull_request_target`, so they receive no secrets.
+
+These are **not** threats here, so they need no new guard:
+
+- Attacks on a running service, a login or a database. There is none.
+- Secrets in the validation workflow. It uses none, and its token is read-only.
+- Fetching a page that nobody registered. The watcher requests only the URLs in
+  its registry. A redirect can lead elsewhere, and that text is still untrusted.
+- A status that is out of date. Handle it in the open, as described above.
+
+This list is not a reason to remove a check that exists.
