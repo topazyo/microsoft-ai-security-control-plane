@@ -124,6 +124,20 @@ Open it as a **draft**, titled `Refresh: <YYYY-MM-DD>`, with a body that lists
 every row touched, the old and new label for each, and the verbatim quote that
 justifies it. Attach or reference the evidence bundle. Then stop.
 
+In the workflows, these are the only commands you may use that change anything.
+Commands that only read, such as `git diff`, also work. Do not look for another
+way to do something that is denied:
+
+- `git switch -c refresh/<YYYY-MM-DD>`, `git add <paths>`,
+  `git commit -m "<message>"` and `git push -u origin HEAD`
+- `gh pr create --draft --title "<title>" --body "<body>"`
+- `gh issue create --title "<title>" --body "<body>"`
+- `python3 scripts/validate_bot_pr.py --bot --base-ref origin/main --evidence evidence/evidence.json`
+- `python3 scripts/changelog_entry.py --bullet "<text>"`
+
+Run each one as its own command, not joined with `&&` or a pipe. Write the text
+of a pull request or an issue in `--body`; for an issue, read the template first.
+
 ## Forbidden actions
 
 - **Never merge a pull request, and never push to `main`.** Human approval is the

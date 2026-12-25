@@ -1931,6 +1931,10 @@ def main() -> int:
         "'never leave Requires further validation' rule as hard failures.",
     )
     args = parser.parse_args()
+    # git would read a ref that starts with "-" as an option, and
+    # `--output=<path>` writes a file.
+    if args.base_ref and args.base_ref.startswith("-"):
+        parser.error("--base-ref must be a git ref, not an option")
 
     findings = Findings()
     files = changed_files(args.base_ref)

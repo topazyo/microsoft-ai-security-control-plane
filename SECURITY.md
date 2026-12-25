@@ -104,9 +104,13 @@ does not vouch for them.
   `status-adjudicator` can edit files and run shell commands, because it edits
   matrix rows and opens draft pull requests. Each file's `tools:` line is the
   authoritative list. `status-adjudicator`'s definition says it has "no network
-  access". That is an instruction to the model, not an enforced restriction:
-  it holds `Bash`, and `.claude/settings.json` sets no `permissions` that
-  would stop a shell command from reaching the network.
+  access". In a local session that is an instruction to the model, not an
+  enforced restriction: it holds `Bash`, and `.claude/settings.json` sets no
+  `permissions` that would stop a shell command from reaching the network. In
+  the two workflows that run it, `claude_args` lists the commands that may
+  change something and the paths it may edit. That narrows what it can do; it
+  is not a sandbox. The branch rules on `main` are the separate control: they
+  accept only a pull request with passing checks.
 - **`.claude/rules/`** holds two instruction files the agent loads as context.
 - **`.claude/skills/verify/`** holds one skill. Its script runs this repository's
   own tests and validators, and `actionlint` if it is installed. It makes no

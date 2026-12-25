@@ -24,13 +24,16 @@ longer had.
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
 import inspect
+import io
 import re
 import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -1699,6 +1702,16 @@ class DateCorroborationTests(unittest.TestCase):
             for rule in ("R-a", "R-b", "R-c"):
                 with self.subTest(line=line[:60], rule=rule):
                     self.assertIn(rule, line)
+
+
+class BaseRefArgumentTests(unittest.TestCase):
+    def test_an_option_is_refused_before_git_runs(self):
+        argv = ["validate_bot_pr.py", "--base-ref=--output=scripts/a"]
+        with mock.patch.object(sys, "argv", argv), mock.patch.object(subprocess, "run") as run:
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as raised:
+                validate.main()
+        self.assertEqual(raised.exception.code, 2)
+        run.assert_not_called()
 
 
 class PublishedTestCountTests(unittest.TestCase):
