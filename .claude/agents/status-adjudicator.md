@@ -124,6 +124,17 @@ Open it as a **draft**, titled `Refresh: <YYYY-MM-DD>`, with a body that lists
 every row touched, the old and new label for each, and the verbatim quote that
 justifies it. Attach or reference the evidence bundle. Then stop.
 
+In the workflows only these commands are allowed, in this form. Anything else is
+denied, so do not look for another way to do it:
+
+- `git switch -c refresh/<YYYY-MM-DD>`, `git add <paths>`,
+  `git commit -m "<message>"` and `git push -u origin HEAD`
+- `gh pr create --draft --title "<title>" --body "<body>"`
+- `gh issue create --title "<title>" --body "<body>"`
+- `python3 scripts/validate_bot_pr.py` and `python3 scripts/changelog_entry.py`
+
+Run each one as its own command, not joined with `&&` or a pipe.
+
 ## Forbidden actions
 
 - **Never merge a pull request, and never push to `main`.** Human approval is the

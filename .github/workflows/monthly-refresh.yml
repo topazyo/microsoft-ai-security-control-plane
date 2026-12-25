@@ -109,8 +109,17 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          # Keep this list as narrow as the job. Edits are limited to the paths
+          # validate_bot_pr.py accepts, so the agent cannot change a script it may
+          # run. A bare `git *` or `python3 scripts/*` would reach the network.
+          # tests/test_agent_tools.py pins the list.
           claude_args: >-
-            --allowedTools "Read,Edit,Grep,Glob,Bash(python3 scripts/*),Bash(git *),Bash(gh pr *),Bash(gh issue *)"
+            --allowedTools "Read,Grep,Glob"
+            --allowedTools "Edit(/matrix/**),Edit(/crosswalk/**),Edit(/checklists/**),Edit(/CHANGELOG.md),Edit(/.github/watch-state/**)"
+            --allowedTools "Bash(python3 scripts/validate_bot_pr.py *),Bash(python3 scripts/changelog_entry.py *)"
+            --allowedTools "Bash(git switch -c refresh/*),Bash(git add *),Bash(git commit -m *),Bash(git push -u origin HEAD)"
+            --allowedTools "Bash(gh pr create --draft *),Bash(gh issue create *)"
+            --disallowedTools "WebFetch,WebSearch,Read(//proc/**)"
           prompt: |
             Follow `.claude/agents/status-adjudicator.md` exactly, running the
             monthly consolidation described in its "Monthly consolidation" section.
