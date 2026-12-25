@@ -597,6 +597,8 @@ failed quietly rather than loudly:
 - `tests/test_stale_guard.py` — the staleness arithmetic, whose boundary is a
   strict `age > window` so an item exactly at the window is fresh, and the
   step-output contract `stale-guard.yml` compares against a literal.
+- `tests/test_agent_tools.py` — the exact tools the two model steps may use, so
+  widening the list needs a change here too.
 
 A test that asserts how many items are stale today would rot on the next
 re-verification, so the staleness tests use synthetic fixtures with an explicit

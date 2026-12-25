@@ -185,6 +185,7 @@ microsoft-ai-security-control-plane/
 │   ├── test_unreachable_alarm.py          # the two-consecutive-failure rule and its quiet-failure paths
 │   ├── test_validate_bot_pr.py            # the gates themselves, including the cases where one could not run
 │   ├── test_stale_guard.py                # the staleness arithmetic and the step-output contract CI reads
+│   ├── test_agent_tools.py                # the exact tools the two model steps may use
 │   └── test_changelog_entry.py            # one heading per calendar month, and the released-section protection
 ├── .claude/                               # Claude Code agents, rules and hooks — described in SECURITY.md
 └── .github/

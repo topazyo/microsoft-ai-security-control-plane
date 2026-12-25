@@ -17,11 +17,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - its status cells hold exactly the row's legend labels and nothing else: `**Label**`, or `Split: **A** / **B**`;
   - it is a single table with the fixed header, placed before the full table.
 
-  Product names are shortened and are not compared. A missing index is an error, not a pass. `column_indexes` now locates the table the way `matrix_table_rows` does, by requiring a "Last verified" column. With the old two-word test it would have keyed on the index's header instead. Thirty-three tests cover the check and the locator. Every failure case runs on a synthetic matrix, so a legitimate status change cannot break a test that an automated pull request could not repair. The suite is **418** tests.
+  Product names are shortened and are not compared. A missing index is an error, not a pass. `column_indexes` now locates the table the way `matrix_table_rows` does, by requiring a "Last verified" column. With the old two-word test it would have keyed on the index's header instead. Thirty-three tests cover the check and the locator. Every failure case runs on a synthetic matrix, so a legitimate status change cannot break a test that an automated pull request could not repair. The suite is **420** tests.
 - `.claude/agents/status-adjudicator.md` — one line: a status change updates the index's label too.
 
 ### Changed
 
+- `.github/workflows/source-watch.yml` and `monthly-refresh.yml` — **the two model steps now get only the tools their instructions need.** Before, they could edit any file and run any `git`, `gh pr` or `scripts/` command. Now they can edit only the paths `validate_bot_pr.py` accepts, and run only the commands that `.claude/agents/status-adjudicator.md` lists. `tests/test_agent_tools.py` pins the list. Neither step has run with these limits yet, because no `ANTHROPIC_API_KEY` is configured.
 - `matrix/capability-status-matrix.md` — **rows 12 and 13 re-read against all eight registered `docs.github.com` pages, and three quotes corrected because the pages changed.** Every GitHub Docs quote in both rows was checked against every page, not only its attributed one. Three negative controls, including the "Blocked by default" misquote corrected on 2026-09-10, matched nothing.
   - **Row 12, the public-code default is now unverified.** The sentence "Suggestions matching public code is set to Allowed by default for Copilot Business users" no longer appears on any cited page. The row keeps the 2026-09-10 quote as history and tells the reader to check the default in their own enterprise.
   - **Row 12, a rename.** The example "you can block Copilot cloud agent" now reads "Copilot in the cloud".
