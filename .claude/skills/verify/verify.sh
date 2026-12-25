@@ -39,7 +39,9 @@ if [ -z "$py" ]; then
 else
   check "scripts compile" "$py" -m compileall -q scripts
   check "unit tests" "$py" -m unittest discover -s tests
-  if git merge-base origin/main HEAD >/dev/null 2>&1; then
+  if [ -n "$(git status --porcelain)" ]; then
+    note "NOT RUN" "matrix and confidentiality validator" "it reads commits only, and there are uncommitted changes: commit first"
+  elif git merge-base origin/main HEAD >/dev/null 2>&1; then
     check "matrix and confidentiality validator" "$py" scripts/validate_bot_pr.py --base-ref origin/main
   else
     note "NOT RUN" "matrix and confidentiality validator" "no common history with origin/main: run git fetch origin main, with --unshallow in a shallow clone"

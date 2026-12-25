@@ -5,7 +5,7 @@ description: Run this repository's own checks (script tests, matrix and confiden
 
 # Verify a change
 
-1. Commit first. The validator compares commits with `origin/main`, so it does not see new files that are not committed.
+1. Commit first. The validator compares commits with `origin/main`, so the script does not run it while there are uncommitted changes.
 2. From the repository root, run:
 
    ```bash
@@ -14,7 +14,7 @@ description: Run this repository's own checks (script tests, matrix and confiden
 
 3. Act on the exit code:
    - `0`: every check passed.
-   - `1`: a check failed. Fix the cause. Never loosen a rule, change a status label or move a date to make a check pass.
+   - `1`: a check failed. Other checks may also be NOT RUN, so read the whole summary. Fix the cause. Never loosen a rule, change a status label or move a date to make a check pass.
    - `3`: a check could not run. Report it as not run. Do not change content to fix this.
 
 4. Read the validator's line that says how many files it scanned. If your changed file has a type it does not scan, such as `.sh` or `.py`, review that file for confidential content yourself.

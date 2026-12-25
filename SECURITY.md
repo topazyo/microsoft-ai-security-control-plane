@@ -124,8 +124,9 @@ published. The parties that are not trusted:
 - **Text from watched pages.** It is stored and shown to an adjudicating agent,
   so treat it as data and never as instructions. Only registered sources are
   fetched, and `scripts/validate_bot_pr.py` limits which hosts can be cited.
-- **Automated pull requests.** The same script limits the paths they can change
-  and refuses to move a row out of "Requires further validation". A person merges.
+- **Automated pull requests.** The workflow that opens one then runs the same
+  script with `--bot`. The run fails if the pull request changes other paths or
+  moves a row out of "Requires further validation". A person reviews and merges.
 - **Pull requests from forks.** They run with `pull_request`, never
   `pull_request_target`, so they receive no secrets.
 
@@ -133,7 +134,8 @@ These are **not** threats here, so they need no new guard:
 
 - Attacks on a running service, a login or a database. There is none.
 - Secrets in the validation workflow. It uses none, and its token is read-only.
-- Fetching a page that nobody registered. The watcher reads only its registry.
+- Fetching a page that nobody registered. The watcher requests only the URLs in
+  its registry. A redirect can lead elsewhere, and that text is still untrusted.
 - A status that is out of date. Handle it in the open, as described above.
 
 This list is not a reason to remove a check that exists.
