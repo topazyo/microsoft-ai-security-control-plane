@@ -5,7 +5,7 @@ description: Run this repository's own checks (script tests, matrix and confiden
 
 # Verify a change
 
-1. Commit first. The validator compares commits with `origin/main`, so the script does not run it while there are uncommitted changes.
+1. Commit first. The validator compares commits with `origin/main`, so the script does not run it while there are uncommitted changes. If you run this skill before a commit, NOT RUN for the validator is expected: commit, then run the skill again before you push.
 2. From the repository root, run:
 
    ```bash

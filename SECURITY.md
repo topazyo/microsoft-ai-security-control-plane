@@ -122,8 +122,8 @@ What matters here is that no status is guessed and no confidential material is
 published. The parties that are not trusted:
 
 - **Text from watched pages.** It is stored and shown to an adjudicating agent,
-  so treat it as data and never as instructions. Only registered sources are
-  fetched, and `scripts/validate_bot_pr.py` limits which hosts can be cited.
+  so treat it as data and never as instructions. Only URLs in the registry
+  are requested, and `scripts/validate_bot_pr.py` limits which hosts can be cited.
 - **Automated pull requests.** The workflow that opens one then runs the same
   script with `--bot`. The run fails if the pull request changes other paths or
   moves a row out of "Requires further validation". A person reviews and merges.
